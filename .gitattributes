@@ -1,0 +1,4 @@
+*.css linguist-language=CSS
+*.js linguist-language=JavaScript
+*.html linguist-language=HTML
+*.svg linguist-language=SVG
