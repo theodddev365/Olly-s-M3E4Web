@@ -9,6 +9,8 @@ An open-source Material 3 Expressive-inspired UI framework for the web.
 [![Version](https://img.shields.io/badge/version-BETA--0.0.1-blue?style=for-the-badge)](https://github.com/theodddev365/Olly-s-M3E4Web/releases)
 [![GitHub Stars](https://img.shields.io/github/stars/theodddev365/Olly-s-M3E4Web?style=for-the-badge&logo=github)](https://github.com/theodddev365/Olly-s-M3E4Web/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/theodddev365/Olly-s-M3E4Web?style=for-the-badge)](https://github.com/theodddev365/Olly-s-M3E4Web/commits/main)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
 
 ---
 
