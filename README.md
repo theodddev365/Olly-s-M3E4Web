@@ -14,7 +14,7 @@ An open-source Material 3 Expressive-inspired UI framework for the web.
 
 visit the test page:
 
-[Open M3E4Web test page](https://cdn.jsdelivr.net/gh/theodddev365/Olly-s-M3E4Web@main/test.html)
+[Open M3E4Web test page](https://htmlpreview.github.io/?https://github.com/theodddev365/Olly-s-M3E4Web/blob/main/test.html)
 
 ---
 
