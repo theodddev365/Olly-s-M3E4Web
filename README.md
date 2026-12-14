@@ -1,23 +1,23 @@
-"Olly's M3E4Web promotional render" (./assets/images/render.png)
+![Olly's M3E4Web promotional render](./assets/images/render.png)
 
-Olly's M3E4Web
+# Olly's M3E4Web
 
-Make the web expressive.
+**Make the web expressive.**
 
 An open-source Material 3 Expressive-inspired UI framework for the web.
 
-""License" (https://img.shields.io/github/license/theodddev365/Olly-s-M3E4Web?style=for-the-badge)" (https://github.com/theodddev365/Olly-s-M3E4Web/blob/main/LICENSE)
-""Version" (https://img.shields.io/badge/version-BETA--0.0.2-blue?style=for-the-badge)" (https://github.com/theodddev365/Olly-s-M3E4Web/releases)
-""GitHub Stars" (https://img.shields.io/github/stars/theodddev365/Olly-s-M3E4Web?style=for-the-badge&logo=github)" (https://github.com/theodddev365/Olly-s-M3E4Web/stargazers)
-""Last Commit" (https://img.shields.io/github/last-commit/theodddev365/Olly-s-M3E4Web?style=for-the-badge)" (https://github.com/theodddev365/Olly-s-M3E4Web/commits/main)
-"JavaScript" (https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-"CSS" (https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
+[![License](https://img.shields.io/github/license/theodddev365/Olly-s-M3E4Web?style=for-the-badge)](https://github.com/theodddev365/Olly-s-M3E4Web/blob/main/LICENSE)
+[![Version](https://img.shields.io/badge/version-BETA--0.0.2-blue?style=for-the-badge)](https://github.com/theodddev365/Olly-s-M3E4Web/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/theodddev365/Olly-s-M3E4Web?style=for-the-badge&logo=github)](https://github.com/theodddev365/Olly-s-M3E4Web/stargazers)
+[![Last Commit](https://img.shields.io/github/last-commit/theodddev365/Olly-s-M3E4Web?style=for-the-badge)](https://github.com/theodddev365/Olly-s-M3E4Web/commits/main)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
 
-Try it: "Open the M3E4Web test page" (https://raw.githack.com/theodddev365/Olly-s-M3E4Web/main/test.html)
+**Try it:** [Open the M3E4Web test page](https://raw.githack.com/theodddev365/Olly-s-M3E4Web/main/test.html)
 
 ---
 
-🎨 What is M3E4Web?
+## 🎨 What is M3E4Web?
 
 Olly's M3E4Web is an open-source web UI framework inspired by Google's Material 3 Expressive design language.
 
@@ -27,11 +27,11 @@ Built with familiar web technologies, M3E4Web is designed to integrate into webs
 
 You don't need a complicated build system or a JavaScript framework to get started.
 
-Expressiveness is a choice. M3E4Web provides conventional Material-inspired components alongside optional expressive styling and interactions. You decide how expressive your interface should be.
+**Expressiveness is a choice.** M3E4Web provides conventional Material-inspired components alongside optional expressive styling and interactions. You decide how expressive your interface should be.
 
 ---
 
-✨ Features
+## ✨ Features
 
 - Material 3 Expressive-inspired design
 - Google Sans Flex typography
@@ -56,23 +56,26 @@ Expressiveness is a choice. M3E4Web provides conventional Material-inspired comp
 
 ---
 
-🚀 Getting started
+## 🚀 Getting started
 
 M3E4Web works with standard HTML, CSS and JavaScript.
 
-Installation
+### Installation
 
 Add the framework stylesheet and JavaScript to your HTML document:
 
+```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/theodddev365/Olly-s-M3E4Web@latest/styles.css">
 <script src="https://cdn.jsdelivr.net/gh/theodddev365/Olly-s-M3E4Web@latest/script.js" defer></script>
+```
 
-The main stylesheet automatically imports "fallback.css", which provides fallback colour tokens. You don't need to include it separately.
+The main stylesheet automatically imports `fallback.css`, which provides fallback colour tokens. You don't need to include it separately.
 
-«Tip: "@latest" follows the latest published release. Use "@main" if you want the latest committed code instead.»
+> **Tip:** `@latest` follows the latest published release. Use `@main` if you want the latest committed code instead.
 
-Your first M3E4Web page
+### Your first M3E4Web page
 
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -92,61 +95,71 @@ Your first M3E4Web page
       </button>
 </body>
 </html>
+```
 
 ---
 
-🧩 Components
+## 🧩 Components
 
-Buttons
+### Buttons
 
 M3E4Web provides five main button styles:
 
-Class| Description
-"btn filled"| Filled primary button
-"btn tonal"| Tonal button
-"btn outlined"| Outlined button
-"btn text"| Text button
-"btn elevated"| Elevated button
+| Class | Description |
+|---|---|
+| `btn filled` | Filled primary button |
+| `btn tonal` | Tonal button |
+| `btn outlined` | Outlined button |
+| `btn text` | Text button |
+| `btn elevated` | Elevated button |
 
-Example
+**Example:**
 
+```html
 <button class="btn filled" data-ripple="filled">Filled</button>
 <button class="btn tonal" data-ripple="tonal">Tonal</button>
 <button class="btn outlined" data-ripple="outlined">Outlined</button>
 <button class="btn text" data-ripple="text">Text</button>
 <button class="btn elevated" data-ripple="elevated">Elevated</button>
+```
 
-Button shapes
+### Button shapes
 
-Add the "square" class to give a button a squarer shape:
+Add the `square` class to give a button a squarer shape:
 
+```html
 <button class="btn filled square" data-ripple="filled">
       Square button
 </button>
+```
 
-Button sizes
+### Button sizes
 
 M3E4Web provides four additional button size classes:
 
-Class| Description
-No size class| Compact
-"small"| Small
-"default"| Default
-"large"| Large
-"xlarge"| Extra large
+| Class | Description |
+|---|---|
+| No size class | Compact |
+| `small` | Small |
+| `default` | Default |
+| `large` | Large |
+| `xlarge` | Extra large |
 
-Example:
+**Example:**
 
+```html
 <button class="btn filled">Compact</button>
 <button class="btn filled small">Small</button>
 <button class="btn filled default">Default</button>
 <button class="btn filled large">Large</button>
 <button class="btn filled xlarge">Extra large</button>
+```
 
-Expressive buttons
+### Expressive buttons
 
-Expressive interactions are optional. Add "exp" alongside one or both expressive animation classes:
+Expressive interactions are optional. Add `exp` alongside one or both expressive animation classes:
 
+```html
 <button class="btn filled exp expressive-round" data-ripple="filled">
       Rounded interaction
 </button>
@@ -158,31 +171,35 @@ Expressive interactions are optional. Add "exp" alongside one or both expressive
 <button class="btn filled exp expressive-round expressive-expand" data-ripple="filled">
       Combined interaction
 </button>
+```
 
 Available expressive classes:
 
-- "expressive-round" — animates the button's corner radius.
-- "expressive-expand" — animates the button's horizontal padding.
-- "exp" — enables the expressive transitions.
+- `expressive-round` — animates the button's corner radius.
+- `expressive-expand` — animates the button's horizontal padding.
+- `exp` — enables the expressive transitions.
 
 These classes can be combined with button styles, shapes and size classes.
 
-Icon buttons
+### Icon buttons
 
 Use Material Symbols Sharp for icon buttons:
 
+```html
 <button class="btn filled icon-btn" data-ripple="filled" aria-label="Add">
       <span class="material-symbols-sharp">add</span>
 </button>
+```
 
-Icon buttons also support "tonal", "outlined", "text", "square" and expressive styling.
+Icon buttons also support `tonal`, `outlined`, `text`, `square` and expressive styling.
 
-Floating action buttons
+### Floating action buttons
 
-Floating action buttons use the "fab" class for their base styling.
+Floating action buttons use the `fab` class for their base styling.
 
-Important: "fab-small" and "fab-large" are size modifiers. They do not replace "fab". Always include "fab" when creating a small or large FAB.
+**Important:** `fab-small` and `fab-large` are size modifiers. They do not replace `fab`. Always include `fab` when creating a small or large FAB.
 
+```html
 <button class="btn fab" data-ripple="filled" aria-label="Add">
       <span class="material-symbols-sharp">add</span>
 </button>
@@ -194,20 +211,24 @@ Important: "fab-small" and "fab-large" are size modifiers. They do not replace "
 <button class="btn fab fab-large" data-ripple="filled" aria-label="Create">
       <span class="material-symbols-sharp">add</span>
 </button>
+```
 
-Extended FAB
+### Extended FAB
 
-Extended FABs use their own "fab-extended" class:
+Extended FABs use their own `fab-extended` class:
 
+```html
 <button class="btn fab-extended" data-ripple="filled">
       <span class="material-symbols-sharp">edit</span>
       Create
 </button>
+```
 
-Expressive FABs
+### Expressive FABs
 
 Expressive styling can also be applied to FABs:
 
+```html
 <button class="btn fab exp expressive-round" data-ripple="filled" aria-label="Add">
       <span class="material-symbols-sharp">add</span>
 </button>
@@ -220,23 +241,27 @@ Expressive styling can also be applied to FABs:
       <span class="material-symbols-sharp">edit</span>
       Create
 </button>
+```
 
 ---
 
-Switches
+### Switches
 
-M3E4Web includes a custom HTML element: "<m3e-switch>".
+M3E4Web includes a custom HTML element: `<m3e-switch>`.
 
+```html
 <m3e-switch></m3e-switch>
 <m3e-switch checked></m3e-switch>
 <m3e-switch disabled></m3e-switch>
 <m3e-switch checked disabled></m3e-switch>
 <m3e-switch label="Example switch"></m3e-switch>
+```
 
-Custom icons
+#### Custom icons
 
-Use "icon", "iconChecked" and "iconUnchecked" to customise the switch icons:
+Use `icon`, `iconChecked` and `iconUnchecked` to customise the switch icons:
 
+```html
 <m3e-switch checked icon="check"></m3e-switch>
 
 <m3e-switch
@@ -249,6 +274,7 @@ Use "icon", "iconChecked" and "iconUnchecked" to customise the switch icons:
       iconChecked="light_mode"
       iconUnchecked="dark_mode">
 </m3e-switch>
+```
 
 The switch supports:
 
@@ -260,79 +286,94 @@ The switch supports:
 - Custom icons
 - Accessible switch roles and state attributes
 
-It also emits a "change" event with the updated state in "event.detail.checked":
+It also emits a `change` event with the updated state in `event.detail.checked`:
 
+```javascript
 document.querySelector("m3e-switch").addEventListener("change", event => {
       console.log(event.detail.checked);
 });
+```
 
 ---
 
-Shapes
+### Shapes
 
 M3E4Web includes a collection of SVG shapes.
 
-Use the "shape" class followed by the shape name:
+Use the `shape` class followed by the shape name:
 
+```html
 <div class="shape circle"></div>
 <div class="shape square"></div>
+```
 
-Shape colours
+#### Shape colours
 
-Add "secondary" to use the secondary colour:
+Add `secondary` to use the secondary colour:
 
+```html
 <div class="shape circle"></div>
 <div class="shape square secondary"></div>
+```
 
-Shapes inherit their colour through "currentColor" and automatically load their SVG assets from the framework's shape directory.
+Shapes inherit their colour through `currentColor` and automatically load their SVG assets from the framework's shape directory.
 
 The shape loader currently scans for shapes during initialisation. Make sure shape elements exist in the document before the framework script runs.
 
 ---
 
-Sliders
+### Sliders
 
 M3E4Web includes interactive pointer-based sliders.
 
 The slider's class list defines its minimum, maximum and associated JavaScript variable:
 
+```html
 <div class="slider 0 50 volume"></div>
+```
 
 In this example:
 
-- "0" is the minimum value.
-- "50" is the maximum value.
-- "volume" is the associated variable name.
+- `0` is the minimum value.
+- `50` is the maximum value.
+- `volume` is the associated variable name.
 
-The value is stored on "window":
+The value is stored on `window`:
 
+```javascript
 window.volume = 25;
+```
 
-The slider emits an "input" event containing its current value:
+The slider emits an `input` event containing its current value:
 
+```javascript
 document.querySelector(".slider").addEventListener("input", event => {
       console.log(event.detail.value);
 });
+```
 
-Thick sliders
+#### Thick sliders
 
-Add "thick" to change the slider's appearance:
+Add `thick` to change the slider's appearance:
 
+```html
 <div class="slider 0 50 volume thick"></div>
+```
 
 ---
 
-PopDown menus
+### PopDown menus
 
 PopDown menus are floating menus that position themselves around their trigger.
 
 M3E4Web uses two attributes to connect a trigger to its menu:
 
-- "host" identifies the menu that a trigger controls.
-- "name" identifies the menu itself.
+- `host` identifies the menu that a trigger controls.
+- `name` identifies the menu itself.
 
-The trigger also requires "aria-expanded" to communicate and control its expansion state.
+The trigger also requires `aria-expanded` to communicate and control its expansion state.
 
+```html
 <button
       class="btn tonal"
       host="main-menu"
@@ -345,13 +386,15 @@ The trigger also requires "aria-expanded" to communicate and control its expansi
       <button class="popdown-item" data-ripple="text">About</button>
       <button class="popdown-item" data-ripple="text">Help</button>
 </div>
+```
 
 The framework handles the interaction without requiring individual JavaScript event handlers for each menu.
 
-Nested PopDown menus
+#### Nested PopDown menus
 
 A menu item can also act as a trigger for another PopDown:
 
+```html
 <div class="popdown" name="main-menu">
       <button class="popdown-item" data-ripple="text">
             Settings
@@ -370,6 +413,7 @@ A menu item can also act as a trigger for another PopDown:
       <button class="popdown-item" data-ripple="text">Option one</button>
       <button class="popdown-item" data-ripple="text">Option two</button>
 </div>
+```
 
 PopDown functionality includes:
 
@@ -382,30 +426,33 @@ PopDown functionality includes:
 
 ---
 
-Segmented buttons
+### Segmented buttons
 
 Segmented buttons allow users to select between multiple options.
 
+```html
 <div class="seg-btn" name="selectedOption">
       <div class="active" data-ripple="text">One</div>
       <div data-ripple="text">Two</div>
       <div data-ripple="text">Three</div>
 </div>
+```
 
-The selected option receives the "active" class.
+The selected option receives the `active` class.
 
-A "name" attribute identifies the segmented button group.
+A `name` attribute identifies the segmented button group.
 
 ---
 
-Snackbars
+### Snackbars
 
 Snackbars provide temporary messages and can include action buttons.
 
-Connect a trigger to a snackbar using matching "host" and "name" attributes.
+Connect a trigger to a snackbar using matching `host` and `name` attributes.
 
-The trigger requires "aria-expanded="false"" for the framework to initialise the interaction correctly.
+The trigger requires `aria-expanded="false"` for the framework to initialise the interaction correctly.
 
+```html
 <button
       class="btn outlined exp expressive-round"
       data-ripple="outlined"
@@ -422,6 +469,7 @@ The trigger requires "aria-expanded="false"" for the framework to initialise the
             <button data-ripple="text">Action 2</button>
       </div>
 </div>
+```
 
 Snackbars support:
 
@@ -432,34 +480,38 @@ Snackbars support:
 
 ---
 
-Ripple effects
+### Ripple effects
 
-Add "data-ripple" to supported elements to enable Android-style ripple feedback:
+Add `data-ripple` to supported elements to enable Android-style ripple feedback:
 
+```html
 <button class="btn filled" data-ripple="filled">
       Click me
 </button>
+```
 
 Available ripple variants:
 
-Value| Ripple colour
-"filled"| On-primary
-"tonal"| On-secondary-container
-"outlined"| On-surface
-"elevated"| On-surface
-"text"| On-surface
-"icon"| On-surface
+| Value | Ripple colour |
+|---|---|
+| `filled` | On-primary |
+| `tonal` | On-secondary-container |
+| `outlined` | On-surface |
+| `elevated` | On-surface |
+| `text` | On-surface |
+| `icon` | On-surface |
 
 Ripple effects respond to pointer interactions, including release and cancellation. On supported devices, the framework also attempts short vibration feedback.
 
 ---
 
-🎨 Theming
+## 🎨 Theming
 
 M3E4Web uses Material-style colour tokens.
 
 Examples include:
 
+```css
 var(--md-sys-color-primary)
 var(--md-sys-color-on-primary)
 var(--md-sys-color-primary-container)
@@ -474,44 +526,49 @@ var(--md-sys-color-on-surface)
 var(--md-sys-color-secondary)
 var(--md-sys-color-outline)
 var(--md-sys-color-outline-variant)
+```
 
-The framework's "fallback.css" provides fallback theme values, including light and dark colour schemes.
+The framework's `fallback.css` provides fallback theme values, including light and dark colour schemes.
 
 You can use the same tokens in your own CSS:
 
+```css
 .my-component {
       background: var(--md-sys-color-primary-container);
       color: var(--md-sys-color-on-primary-container);
 }
+```
 
-Design resources
+### Design resources
 
-- "Material Theme Builder" (https://material-foundation.github.io/material-theme-builder/) — Create and customise Material colour schemes.
-- "Material Symbols Sharp" (https://fonts.google.com/icons) — Browse Google's icon collection.
+- [Material Theme Builder](https://material-foundation.github.io/material-theme-builder/) — Create and customise Material colour schemes.
+- [Material Symbols Sharp](https://fonts.google.com/icons) — Browse Google's icon collection.
 
 ---
 
-⚛️ Framework compatibility
+## ⚛️ Framework compatibility
 
 M3E4Web is built around standard web technologies.
 
-Technology| Compatibility
-HTML| Yes
-CSS| Yes
-JavaScript| Yes
-React| Yes
-Vue| Yes
-Angular| Yes
-Nova| Yes
+| Technology | Compatibility |
+|---|---|
+| HTML | Yes |
+| CSS | Yes |
+| JavaScript | Yes |
+| React | Yes |
+| Vue | Yes |
+| Angular | Yes |
+| Nova | Yes |
 
 M3E4Web does not require React or another JavaScript framework.
 
-«Note: Components initialised by the framework's JavaScript loader may need explicit reinitialisation when rendered dynamically by another framework.»
+> **Note:** Components initialised by the framework's JavaScript loader may need explicit reinitialisation when rendered dynamically by another framework.
 
 ---
 
-📦 Project structure
+## 📦 Project structure
 
+```text
 Olly-s-M3E4Web/
 ├── assets/
 │   ├── images/
@@ -524,12 +581,13 @@ Olly-s-M3E4Web/
 ├── script.js
 ├── README.md
 └── LICENSE
+```
 
 ---
 
-🧪 Release status
+## 🧪 Release status
 
-BETA-0.0.2
+**BETA-0.0.2**
 
 M3E4Web is currently in early beta development.
 
@@ -544,7 +602,7 @@ Use the framework with this in mind when building projects intended for long-ter
 
 ---
 
-🤝 Contributing
+## 🤝 Contributing
 
 Contributions, suggestions and bug reports are welcome.
 
@@ -554,14 +612,15 @@ Please keep contributions consistent with the project's design philosophy and co
 
 ---
 
-📜 Licence
+## 📜 Licence
 
 Olly's M3E4Web is licensed under the Mozilla Public License 2.0 (MPL-2.0).
 
-See ""LICENSE"" (LICENSE) for the full licence.
+See [LICENSE](LICENSE) for the full licence.
 
 ---
 
-Olly's M3E4Web — Make the web expressive. 🎨
+**Olly's M3E4Web — Make the web expressive. 🎨**
 
-"GitHub Repository" (https://github.com/theodddev365/Olly-s-M3E4Web)
+[GitHub Repository](https://github.com/theodddev365/Olly-s-M3E4Web)
+
