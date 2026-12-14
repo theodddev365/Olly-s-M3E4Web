@@ -240,7 +240,7 @@ document.querySelectorAll(".shape").forEach(async element => {
 
       try {
             const response = await fetch(
-                  `./assets/shapes/${shapeName}.svg`
+                  `https://cdn.jsdelivr.net/gh/theodddev365/Olly-s-M3E4Web@main/assets/shapes/${shapeName}.svg`
             );
 
             if (!response.ok) {
