@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,GRAD,ROND@6..144,-10..0,25..151,1..1000,0..100,0..100&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:FILL,GRAD,opsz,wght@0..1,-50..200,20..48,100..700&display=swap");
-@import url("/fallback.css") layer(fallback);
+@import url("./fallback.css") layer(fallback);
 
 body {
       background: var(--md-sys-color-background);
