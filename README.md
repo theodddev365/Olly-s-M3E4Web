@@ -12,6 +12,10 @@ An open-source Material 3 Expressive-inspired UI framework for the web.
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
 
+visit the test page:
+
+[Open M3E4Web test page](https://cdn.jsdelivr.net/gh/theodddev365/Olly-s-M3E4Web@main/test.html)
+
 ---
 
 ## 🎨 What is M3E4Web?
