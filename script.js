@@ -26,7 +26,7 @@
                   .android-ripple {
                         position: absolute;
                         display: block;
-                        z-index: 0;
+                        z-index: 99999999;
                         pointer-events: none;
                         border-radius: 50%;
                         background: var(--ripple-color);
@@ -595,3 +595,48 @@ const SegBtn = {
 };
 
 document.addEventListener("DOMContentLoaded", () => SegBtn.init());
+
+// snackbar
+
+(() => {
+      const timers = new WeakMap();
+
+      function getSnackbar(host) {
+            const name = host.getAttribute("host");
+
+            return [...document.querySelectorAll(".snackbar")]
+                  .find(element => element.getAttribute("name") === name);
+      }
+
+      function show(snackbar, host) {
+            clearTimeout(timers.get(snackbar));
+
+            snackbar.classList.add("active");
+            host.setAttribute("aria-expanded", "true");
+
+            timers.set(snackbar, setTimeout(() => {
+                  hide(snackbar, host);
+            }, 3000));
+      }
+
+      function hide(snackbar, host) {
+            clearTimeout(timers.get(snackbar));
+
+            snackbar.classList.remove("active");
+            host.setAttribute("aria-expanded", "false");
+      }
+
+      document.querySelectorAll("button[host]").forEach(host => {
+            host.addEventListener("click", () => {
+                  const snackbar = getSnackbar(host);
+
+                  if (!snackbar) return;
+
+                  if (snackbar.classList.contains("active")) {
+                        hide(snackbar, host);
+                  } else {
+                        show(snackbar, host);
+                  }
+            });
+      });
+})();

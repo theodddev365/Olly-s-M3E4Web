@@ -36,18 +36,93 @@ button.btn {
       appearance: none;
       -webkit-appearance: none;
       border: none;
+      padding: 8px 18px;
 }
 
-button.btn .material-symbols-sharp {
-      font-size: 20px;
+.btn.small {
+      padding: 12px 22px;
+      border-radius: 30px !important;
+}
+
+.btn.default {
+      padding: 16px 26px;
+      border-radius: 30px !important;
+}
+
+.btn.large {
+      padding: 20px 30px;
+      border-radius: 40px !important;
+}
+
+.btn.xlarge {
+      padding: 24px 34px;
+      border-radius: 40px !important;
+}
+
+.btn.expressive-expand:not(.icon-btn):active {
+      padding: 8px 26px;
+}
+
+.btn.small.expressive-expand:not(.icon-btn):active {
+      padding: 12px 30px;
+}
+
+.btn.default.expressive-expand:not(.icon-btn):active {
+      padding: 16px 34px;
+}
+
+.btn.large.expressive-expand:not(.icon-btn):active {
+      padding: 20px 38px;
+}
+
+.btn.xlarge.expressive-expand:not(.icon-btn):active {
+      padding: 24px 42px;
+}
+
+.material-symbols-sharp {
+      display: inline-block;
+      font-family: "Material Symbols Sharp";
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
       line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      white-space: nowrap;
+      direction: ltr;
+      font-feature-settings: "liga";
+      -webkit-font-feature-settings: "liga";
+      -webkit-font-smoothing: antialiased;
+      vertical-align: middle;
+}
+
+button.btn {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      font: inherit;
+      line-height: 1;
+      padding: 8px 18px;
+      min-height: 36px;
+}
+
+button.btn:not(.fab, .fab-extended, .icon-btn) .material-symbols-sharp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      width: 18px;
+      height: 18px;
 }
 
 .btn.filled {
       background: var(--md-sys-color-primary);
       color: var(--md-sys-color-on-primary);
       border: none;
-      padding: 8px 18px;
       border-radius: 20px;
 }
 
@@ -55,7 +130,6 @@ button.btn .material-symbols-sharp {
       color: var(--md-sys-color-on-secondary-container);
       background: var(--md-sys-color-secondary-container);
       border: none;
-      padding: 8px 18px;
       border-radius: 20px;
 }
 
@@ -69,8 +143,7 @@ button.btn .material-symbols-sharp {
       justify-content: center;
 }
 
-.icon-btn .material-symbols-sharp,
-.btn .material-symbols-sharp {
+.icon-btn .material-symbols-sharp {
       font-size: 24px;
       line-height: 1;
 }
@@ -79,7 +152,6 @@ button.btn .material-symbols-sharp {
       background: transparent;
       color: var(--md-sys-color-on-surface);
       border: 1.5px solid var(--md-sys-color-outline-variant);
-      padding: 8px 18px;
       border-radius: 20px;
 }
 
@@ -93,8 +165,17 @@ button.btn .material-symbols-sharp {
             padding 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.btn.expressive-round:active {
-      border-radius: 8px;
+button.btn.expressive-round:active {
+      border-radius: 8px !important;
+}
+
+button.btn.square.expressive-round:active {
+      border-radius: 20px !important;
+}
+
+button.btn.fab.expressive-round:active,
+button.btn.fab-extended.expressive-round:active {
+      border-radius: 60px !important;
 }
 
 .btn.expressive-expand:not(.icon-btn):active {
@@ -105,7 +186,6 @@ button.btn .material-symbols-sharp {
       background: transparent;
       color: var(--md-sys-color-primary);
       border: none;
-      padding: 8px 18px;
       border-radius: 20px;
 }
 
@@ -113,7 +193,6 @@ button.btn .material-symbols-sharp {
       background: var(--md-sys-color-surface-container-low);
       color: var(--md-sys-color-primary);
       border: none;
-      padding: 8px 18px;
       border-radius: 20px;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
 }
@@ -471,9 +550,9 @@ button[aria-expanded="true"] .popdown-chevron {
 .seg-btn {
       background: var(--md-sys-color-surface);
       display: flex;
-      margin: 5px;
-      width: calc(100% - 10px);
-      border: 1.5px solid var(--md-sys-color-outline);
+      margin: 0;
+      width: 100%;
+      border: 1px solid var(--md-sys-color-outline);
       border-radius: 20px;
       overflow: hidden;
 }
@@ -499,5 +578,41 @@ button[aria-expanded="true"] .popdown-chevron {
 }
 
 .seg-btn div:not(:last-child) {
-      border-right: 1.5px solid var(--md-sys-color-outline);
+      border-right: 1px solid var(--md-sys-color-outline);
+}
+
+.snackbar {
+      background:  var(--md-sys-color-inverse-surface);
+      color: var(--md-sys-color-inverse-on-surface);
+      
+      position: fixed;
+      display: flex;
+      bottom: -50px;
+      margin-left: auto;
+      right: 4px;
+      left: 4px;
+      padding: 12px;
+      border-radius: 4px;
+      z-index: 2000;
+      transition: bottom 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+      max-width: 560px;
+}
+
+.snackbar.active {
+      bottom: 4px;
+}
+
+.snackbar .actions {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+}
+
+.snackbar .actions button {
+      color: var(--md-sys-color-inverse-primary);
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      border: none;
 }
