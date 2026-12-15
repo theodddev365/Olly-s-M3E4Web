@@ -10,7 +10,9 @@
             "styles.css",
             "script.js",
             "README.md",
-            "LICENSE"
+            "LICENSE",
+            "assets/*",
+            "fallback.css"
       ],
       "keywords": [
             "material-design",
