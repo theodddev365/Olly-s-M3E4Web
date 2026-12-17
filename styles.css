@@ -1067,6 +1067,7 @@ button[aria-expanded="true"] .popdown-chevron {
       padding: 12px 0 24px;
       overflow-y: auto;
       pointer-events: none;
+      max-width: 560px;
 }
 .sheet.open {
       transform: translateY(0);
@@ -1111,6 +1112,20 @@ button[aria-expanded="true"] .popdown-chevron {
 .sheet > button .material-symbols-sharp {
       font-size: 22px;
       color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (min-width: 600px) {
+      .sheet {
+            left: 50%;
+            right: auto;
+            width: 100%;
+            max-width: 560px;
+            transform: translate(-50%, 100%);
+      }
+
+      .sheet.open {
+            transform: translate(-50%, 0);
+      }
 }
 
 /* cards */

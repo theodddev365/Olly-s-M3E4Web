@@ -1,7 +1,6 @@
-
 {
       "name": "ollys-m3e4web",
-      "version": "0.0.7",
+      "version": "0.0.8",
       "description": "An open-source Material 3 Expressive-inspired UI framework for the web.",
       "license": "MPL-2.0",
       "main": "script.js",
@@ -23,4 +22,3 @@
             "javascript"
       ]
 }
-
