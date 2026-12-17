@@ -141,6 +141,18 @@
             <span class="material-symbols-sharp">more_horiz</span>
       </button>
       
+      <button class="btn text exp expressive-round icon-btn" data-ripple="text" host="4">
+            <span class="material-symbols-sharp">notifications</span>
+      </button>
+      
+      <button class="btn text exp expressive-round icon-btn" data-ripple="text" host="5">
+            <span class="material-symbols-sharp">notifications</span>
+      </button>
+      
+<span class="badge" name="5"></span>
+      
+<span class="badge number" name="4"></span>
+      
       <div class="popdown" name="1">
             <button class="popdown-item" data-ripple="text">Button</button>
             <button class="popdown-item" data-ripple="text">Button</button>
@@ -169,10 +181,23 @@
             <div data-ripple="text">2</div>
             <div data-ripple="text">3</div>
       </div>
+      <div class="seg-btn mult-choice" name="4">
+            <div data-ripple="text">1</div>
+            <div data-ripple="text">2</div>
+            <div data-ripple="text">3</div>
+      </div>
       
-      <button class="btn outlined exp expressive-round" data-ripple="outlined" host="snackbar" aria-expanded="false"><span class="material-symbols-sharp">more_horiz</span> Another button</button>
+      <button class="btn outlined exp expressive-round" data-ripple="outlined" host="7" aria-expanded="false"><span class="material-symbols-sharp">more_horiz</span> Another button</button>
       
-      <div class="snackbar" name="snackbar">
+      <button class="btn outlined exp expressive-round" data-ripple="outlined" host="8" aria-expanded="false"><span class="material-symbols-sharp">more_horiz</span> Yet another button</button>
+      
+      <div class="sheet" name="8">
+            <button data-ripple="text"><span class="material-symbols-sharp">more_horiz</span> Test</button>
+            <button data-ripple="text"><span class="material-symbols-sharp">more_horiz</span> Test</button>
+            <button data-ripple="text"><span class="material-symbols-sharp">more_horiz</span> Test</button>
+      </div>
+      
+      <div class="snackbar" name="7">
             Test
             <div class="actions">
                   <button data-ripple="text">Action 1</button>
@@ -202,5 +227,120 @@
       <button class="btn filled default exp expressive-round expressive-expand" data-ripple="filled">Button</button>
       <button class="btn filled large exp expressive-round expressive-expand" data-ripple="filled">Button</button>
       <button class="btn filled xlarge exp expressive-round expressive-expand" data-ripple="filled">Button</button>
+      
+      <div class="progress linear" value="65" max="100"></div>
+
+      <div class="progress circular" value="65" max="100"></div>
+
+      <div class="progress linear indeterminate"></div>
+
+      <div class="progress circular indeterminate"></div>
+      
+      <div class="progress linear indeterminate wave"></div>
+
+      <div class="progress circular indeterminate wave"></div>
+      
+      <div class="progress indeterminate morph"></div>
+      
+      <div class="card filled">
+            <h3>Card</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+
+      <div class="card elevated">
+            <h3>Card</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="actions">
+                  <button class="btn filled exp expressive-round" data-ripple="filled">Button</button>
+                  <button class="btn text exp expressive-round" data-ripple="text">Button</button>
+            </div>
+      </div>
+
+      <div class="card outlined">
+            <h3>Card</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="actions">
+                  <button class="btn tonal exp expressive-round" data-ripple="tonal">Button</button>
+                  <button class="btn outlined exp expressive-round" data-ripple="outlined">Button</button>
+            </div>
+      </div>
+
+      <div class="card-grid">
+            <div class="card primary compact">
+                  <h3>Card</h3>
+                  <p class="grow">Lorem ipsum dolor sit amet.</p>
+            </div>
+            <div class="card secondary compact">
+                  <h3>Card</h3>
+                  <p class="grow">Lorem ipsum dolor sit amet.</p>
+            </div>
+            <div class="card tertiary compact">
+                  <h3>Card</h3>
+                  <p class="grow">Lorem ipsum dolor sit amet.</p>
+            </div>
+            <div class="card primary compact elevated">
+                  <h3>Card</h3>
+                  <p class="grow">Lorem ipsum dolor sit amet.</p>
+            </div>
+      </div>
+
+      <div class="card elevated">
+            <div class="media">
+                  <img src="./assets/images/logo.png" alt="">
+            </div>
+            <h3>Card</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="actions">
+                  <button class="btn filled exp expressive-round" data-ripple="filled">Button</button>
+                  <button class="btn text exp expressive-round" data-ripple="text">Button</button>
+            </div>
+      </div>
+
+      <div class="card horizontal elevated">
+            <div class="media">
+                  <img src="./assets/images/logo.png" alt="">
+            </div>
+            <div class="body">
+                  <h3>Card</h3>
+                  <p>Lorem ipsum dolor sit amet.</p>
+                  <div class="actions">
+                        <button class="btn text exp expressive-round" data-ripple="text">Button</button>
+                  </div>
+            </div>
+      </div>
+
+      <div class="card-grid">
+            <div class="card compact">
+                  <h3>Card</h3>
+                  <p class="grow">Lorem ipsum.</p>
+            </div>
+            <div class="card compact elevated">
+                  <h3>Card</h3>
+                  <p class="grow">Lorem ipsum.</p>
+            </div>
+            <div class="card compact outlined">
+                  <h3>Card</h3>
+                  <p class="grow">Lorem ipsum.</p>
+            </div>
+            <div class="card compact primary">
+                  <h3>Card</h3>
+                  <p class="grow">Lorem ipsum.</p>
+            </div>
+      </div>
+      <button class="btn fab" host="test-menu" aria-label="Create">
+            <span class="material-symbols-sharp">add</span>
+      </button>
+
+      <div class="fab-menu" name="test-menu" aria-label="Buttons">
+            <button type="button">Button</button>
+            <button type="button">Button</button>
+            <button type="button">Button</button>
+      </div>
 </body>
+<script defer>
+      document.addEventListener("DOMContentLoaded", () => {
+            Badges["4"].value = 5;
+            Badges["5"].value = 5;
+      });
+</script>
 </html>

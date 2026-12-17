@@ -587,20 +587,20 @@ button[aria-expanded="true"] .popdown-chevron {
       
       position: fixed;
       display: flex;
-      bottom: -50px;
+      bottom: -50%;
       margin-left: auto;
-      right: 4px;
-      left: 4px;
+      right: 12px;
+      left: 12px;
       padding: 12px;
       border-radius: 4px;
       z-index: 2000;
-      transition: bottom 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: bottom 450ms cubic-bezier(0.34, 1.26, 0.64, 1);
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
       max-width: 560px;
 }
 
 .snackbar.active {
-      bottom: 4px;
+      bottom: 12px;
 }
 
 .snackbar .actions {
@@ -615,4 +615,851 @@ button[aria-expanded="true"] .popdown-chevron {
       padding: 0;
       margin: 0;
       border: none;
+}
+
+/* progress */
+
+
+@property --progress-value {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+}
+
+@property --progress-first-head {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+}
+
+@property --progress-first-tail {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+}
+
+@property --progress-second-head {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+}
+
+@property --progress-second-tail {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+}
+
+.progress {
+      --progress-active-thickness: 6px;
+      --progress-track-thickness: 6px;
+      --progress-gap: 6px;
+      --progress-stop-size: 6px;
+      --progress-wave-length: 40px;
+      --progress-linear-height: 6px;
+      --progress-active-color: var(--md-sys-color-primary);
+      --progress-track-color: var(--md-sys-color-surface-variant);
+      --progress-track-indeterminate-color: transparent;
+      position: relative;
+      box-sizing: border-box;
+      color: var(--progress-active-color);
+      vertical-align: middle;
+}
+
+.progress.linear {
+      display: block;
+      inline-size: min(100%, 240px);
+      block-size: var(--progress-linear-height);
+      container-type: inline-size;
+}
+
+.progress.linear.wave {
+      --progress-active-thickness: 5px;
+      --progress-track-thickness: 5px;
+      --progress-linear-height: 12px;
+}
+
+.progress.linear:not([aria-valuenow]).wave {
+      --progress-wave-length: 20px;
+}
+
+.progress.thick.linear {
+      --progress-active-thickness: 10px;
+      --progress-track-thickness: 10px;
+      --progress-linear-height: 10px;
+}
+
+.progress.thick.linear.wave {
+      --progress-linear-height: 18px;
+}
+
+.progress.linear > .progress-track,
+.progress.linear > .progress-indicator {
+      --progress-start: clamp(var(--progress-linear-height) / 2, min(var(--progress-start-a), var(--progress-start-b)), 100cqi - var(--progress-linear-height) / 2);
+      --progress-end: clamp(var(--progress-linear-height) / 2, max(var(--progress-start-a), var(--progress-start-b)), 100cqi - var(--progress-linear-height) / 2);
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(var(--progress-start) - var(--progress-linear-height) / 2);
+      inline-size: calc((var(--progress-end) - var(--progress-start) + var(--progress-linear-height)) * var(--progress-visible, 1));
+      border-radius: 999px;
+      background: currentcolor;
+}
+
+.progress.linear > .progress-track {
+      border-radius: 999px;
+      background: var(--progress-track-color);
+}
+
+.progress.linear[aria-valuenow] {
+      --progress-head: calc(var(--progress-value) * 100cqi);
+}
+
+.progress.linear[aria-valuenow] > .progress-indicator {
+      --progress-start-a: 0cqi;
+      --progress-start-b: var(--progress-head);
+      --progress-visible: max(0, sign(var(--progress-value)));
+}
+
+.progress.linear[aria-valuenow] > .progress-track {
+      --progress-start-a: calc(var(--progress-head) + min(var(--progress-head), var(--progress-gap) + var(--progress-linear-height)));
+      --progress-start-b: 100cqi;
+      --progress-visible: max(0, sign(100cqi - var(--progress-start-a)));
+}
+
+.progress.linear > .progress-stop {
+      --progress-stop-diameter: min(var(--progress-stop-size), var(--progress-linear-height));
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: min(calc((var(--progress-linear-height) - var(--progress-stop-diameter)) / 2), 6px);
+      inline-size: var(--progress-stop-diameter);
+      block-size: var(--progress-stop-diameter);
+      margin-block: auto;
+      border-radius: 999px;
+      background: currentcolor;
+}
+
+.progress.linear:not([aria-valuenow]) {
+      --progress-wave-length: 20px;
+      --progress-gap-total: calc(var(--progress-gap) + var(--progress-linear-height));
+      --progress-linear-head-one: calc(var(--progress-first-head) * 100cqi);
+      --progress-linear-tail-one: calc(var(--progress-first-tail) * 100cqi);
+      --progress-linear-head-two: calc(var(--progress-second-head) * 100cqi);
+      --progress-linear-tail-two: calc(var(--progress-second-tail) * 100cqi);
+      animation-name: progress-first-head, progress-first-tail, progress-second-head, progress-second-tail;
+      animation-duration: 1750ms;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+}
+
+.progress.linear:not([aria-valuenow]):not(.wave)[data-js-indeterminate] {
+      animation: none;
+}
+
+.progress.linear:not([aria-valuenow]):not(.wave)[data-js-indeterminate] > * {
+      will-change: transform, inline-size;
+}
+
+.progress.circular:not([aria-valuenow], .wave)[data-js-indeterminate] {
+      animation: none;
+}
+
+.progress.circular:not([aria-valuenow], .wave)[data-js-indeterminate] > .progress-svg {
+      will-change: transform;
+}
+
+.progress.linear:not([aria-valuenow], .wave) > :nth-child(1) {
+      --progress-start-a: calc((var(--progress-linear-head-one) + var(--progress-gap-total)) * sign(var(--progress-first-head)));
+      --progress-start-b: 100cqi;
+      --progress-visible: max(0, sign(100cqi - var(--progress-gap-total) - var(--progress-linear-head-one)));
+}
+
+.progress.linear:not([aria-valuenow], .wave) > :nth-child(2) {
+      --progress-start-a: var(--progress-linear-tail-one);
+      --progress-start-b: var(--progress-linear-head-one);
+      --progress-visible: max(0, sign(var(--progress-first-head) - var(--progress-first-tail)));
+}
+
+.progress.linear:not([aria-valuenow], .wave) > :nth-child(3) {
+      --progress-start-a: calc((var(--progress-linear-head-two) + var(--progress-gap-total)) * sign(var(--progress-second-head)));
+      --progress-start-b: calc(var(--progress-linear-tail-one) - var(--progress-gap-total) + var(--progress-gap-total) * (1 - sign(1 - var(--progress-first-tail))));
+      --progress-visible: max(0, sign(var(--progress-linear-tail-one) - var(--progress-gap-total)));
+}
+
+.progress.linear:not([aria-valuenow], .wave) > :nth-child(4) {
+      --progress-start-a: var(--progress-linear-tail-two);
+      --progress-start-b: var(--progress-linear-head-two);
+      --progress-visible: max(0, sign(var(--progress-second-head) - var(--progress-second-tail)));
+}
+
+.progress.linear:not([aria-valuenow], .wave) > :nth-child(5) {
+      --progress-start-a: 0cqi;
+      --progress-start-b: calc(var(--progress-linear-tail-two) - var(--progress-gap-total) + var(--progress-gap-total) * (1 - sign(1 - var(--progress-second-tail))));
+      --progress-visible: max(0, sign(var(--progress-linear-tail-two) - var(--progress-gap-total)));
+}
+
+@keyframes progress-first-head {
+      0% { --progress-first-head: 0; animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+      57.1429% { --progress-first-head: 1; }
+      100% { --progress-first-head: 1; }
+}
+
+@keyframes progress-first-tail {
+      0% { --progress-first-tail: 0; }
+      14.2857% { --progress-first-tail: 0; animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+      71.4286% { --progress-first-tail: 1; }
+      100% { --progress-first-tail: 1; }
+}
+
+@keyframes progress-second-head {
+      0% { --progress-second-head: 0; }
+      37.1429% { --progress-second-head: 0; animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+      85.7143% { --progress-second-head: 1; }
+      100% { --progress-second-head: 1; }
+}
+
+@keyframes progress-second-tail {
+      0% { --progress-second-tail: 0; }
+      51.4286% { --progress-second-tail: 0; animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
+      100% { --progress-second-tail: 1; }
+}
+
+.progress.wave > .progress-wave,
+.progress.circular > .progress-svg {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+}
+
+.progress.wave > .progress-wave path,
+.progress.circular > .progress-svg path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+}
+
+.progress.wave > .progress-wave .progress-wave-track,
+.progress.circular > .progress-svg .progress-track {
+      stroke: var(--progress-track-color);
+      stroke-width: var(--progress-track-thickness);
+}
+
+.progress.wave > .progress-wave .progress-wave-indicator,
+.progress.circular > .progress-svg .progress-indicator {
+      stroke: currentcolor;
+      stroke-width: var(--progress-active-thickness);
+}
+
+.progress.wave > .progress-wave .progress-wave-stop {
+      fill: currentcolor;
+}
+
+.progress.circular {
+      --progress-active-thickness: 8px;
+      --progress-track-thickness: 8px;
+      display: inline-block;
+      inline-size: 48px;
+      block-size: 48px;
+      container-type: inline-size;
+}
+
+.progress.circular.wave {
+      --progress-active-thickness: 5px;
+      --progress-track-thickness: 5px;
+      --progress-wave-length: 15px;
+      inline-size: 56px;
+      block-size: 56px;
+}
+
+.progress.thick.circular {
+      --progress-active-thickness: 10px;
+      --progress-track-thickness: 10px;
+      inline-size: 60px;
+      block-size: 60px;
+}
+
+.progress.circular > .progress-svg circle {
+      cx: 50%;
+      cy: 50%;
+      r: 40%;
+      fill: none;
+      stroke-linecap: round;
+}
+
+.progress.circular[aria-valuenow]:not(.wave) > .progress-svg {
+      rotate: -0.25turn;
+}
+
+.progress.circular:not(.wave) > .progress-svg {
+      --progress-circumference: 100;
+}
+
+.progress.circular[aria-valuenow]:not(.wave) .progress-indicator {
+      --progress-length: calc(clamp(0, var(--progress-value), 1) * 100);
+      opacity: max(0, sign(var(--progress-value)));
+      stroke-dasharray: var(--progress-length) 100;
+}
+
+.progress.circular[aria-valuenow]:not(.wave) .progress-track {
+      --progress-length: calc(clamp(0, var(--progress-value), 1) * var(--progress-circumference));
+      --progress-gap-angle: calc((var(--progress-gap) + var(--progress-active-thickness)) * tan(atan2(100cqi - var(--progress-active-thickness), 100cqi)));
+      --progress-gap-limited: min(var(--progress-length), var(--progress-gap-angle));
+      --progress-track-length: calc(var(--progress-circumference) - var(--progress-length) - var(--progress-gap-limited) - var(--progress-gap-limited));
+      stroke-dasharray: abs(var(--progress-track-length)) var(--progress-circumference);
+      stroke-dashoffset: calc(-1 * (var(--progress-length) + var(--progress-gap-limited) + min(var(--progress-track-length), 0cqi)));
+}
+
+.progress.circular:not([aria-valuenow], .wave) {
+      animation-name: progress-circular-rotation, progress-circular-additional-rotation, progress-circular-sweep;
+      animation-duration: 6000ms;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+}
+
+.progress.circular:not([aria-valuenow], .wave) > .progress-svg {
+      rotate: calc(var(--progress-rotation, 0deg) + var(--progress-additional-rotation, 0deg));
+}
+
+.progress.circular:not([aria-valuenow], .wave) .progress-indicator {
+      stroke-dasharray: calc(var(--progress-sweep, 0.1) * 100) 100;
+}
+
+.progress.circular:not([aria-valuenow], .wave) .progress-track {
+      stroke: transparent;
+}
+
+@keyframes progress-circular-additional-rotation {
+      0% { --progress-additional-rotation: 0deg; }
+      5% { --progress-additional-rotation: 90deg; }
+      25% { --progress-additional-rotation: 90deg; }
+      30% { --progress-additional-rotation: 180deg; }
+      50% { --progress-additional-rotation: 180deg; }
+      55% { --progress-additional-rotation: 270deg; }
+      75% { --progress-additional-rotation: 270deg; }
+      80% { --progress-additional-rotation: 360deg; }
+      100% { --progress-additional-rotation: 360deg; }
+}
+
+@keyframes progress-circular-sweep {
+      0% { --progress-sweep: 0.1; }
+      50% { --progress-sweep: 0.87; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+      100% { --progress-sweep: 0.1; }
+}
+
+@keyframes progress-circular-rotation {
+      0% { --progress-rotation: 0deg; }
+      100% { --progress-rotation: 1080deg; }
+}
+
+.progress.morph {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 48px;
+      block-size: 48px;
+      overflow: clip;
+      border-radius: 999px;
+      color: var(--progress-active-color);
+}
+
+.progress.linear.morph {
+      inline-size: 48px;
+      block-size: 48px;
+}
+
+.progress.morph > .progress-morph-svg {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+      fill: currentcolor;
+}
+
+.progress.morph > .progress-morph-svg path {
+      fill: currentcolor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+      .progress.linear:not([aria-valuenow], .wave),
+      .progress.circular:not([aria-valuenow], .wave),
+      .progress.morph > .progress-morph-svg {
+            animation: none;
+      }
+}
+
+@media (forced-colors: active) {
+      .progress {
+            forced-color-adjust: none;
+            color: CanvasText;
+      }
+
+      .progress > .progress-track,
+      .progress .progress-track,
+      .progress .progress-wave-track {
+            stroke: GrayText;
+            background: GrayText;
+      }
+}
+
+
+/* badge */
+
+.badge {
+      width: 12px;
+      height: 12px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: var(--md-sys-color-error);
+      color: var(--md-sys-color-on-error);
+
+      border-radius: 90px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.badge.number {
+      width: auto;
+      min-width: 18px;
+      height: 18px;
+
+      padding: 4px;
+      font-size: 0.75rem;
+      line-height: 1;
+}
+
+.badge[hidden] {
+      display: none;
+}
+
+/* sheet */
+
+.sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 4000;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 200ms, visibility 200ms;
+}
+.sheet-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+}
+.sheet {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-height: 70vh;
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      border-radius: 28px 28px 0 0;
+      z-index: 4001;
+      transform: translateY(100%);
+      transition: transform 300ms cubic-bezier(0.2, 0, 0, 1);
+      padding: 12px 0 24px;
+      overflow-y: auto;
+      pointer-events: none;
+}
+.sheet.open {
+      transform: translateY(0);
+      pointer-events: auto;
+}
+.sheet .handle {
+      position: relative;
+      width: 32px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--md-sys-color-outline);
+      margin: 8px auto 12px;
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+}
+.sheet .handle:active {
+      cursor: grabbing;
+}
+.sheet .handle::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      right: -24px;
+      top: -12px;
+      bottom: -12px;
+}
+.sheet > button {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 24px;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+}
+.sheet > button .material-symbols-sharp {
+      font-size: 22px;
+      color: var(--md-sys-color-on-surface-variant);
+}
+
+/* cards */
+
+.card {
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+}
+.card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+}
+.card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--md-sys-color-on-surface-variant);
+}
+.card.filled {
+      background: var(--md-sys-color-surface-container);
+}
+.card.elevated {
+      background: var(--md-sys-color-surface-container-low);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+}
+.card.outlined {
+      background: transparent;
+      border: 1px solid var(--md-sys-color-outline-variant);
+}
+.card.primary {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+}
+.card.primary p {
+      color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 78%, transparent);
+}
+.card.secondary {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+}
+.card.secondary p {
+      color: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 78%, transparent);
+}
+.card.tertiary {
+      background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+}
+.card.tertiary p {
+      color: color-mix(in srgb, var(--md-sys-color-on-tertiary-container) 78%, transparent);
+}
+.card.compact {
+      padding: 12px 14px;
+      border-radius: 16px;
+}
+.card.compact h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+}
+.card.compact p {
+      font-size: 12px;
+}
+.card .media {
+      width: calc(100% + 32px);
+      margin: -16px -16px 12px;
+      height: 132px;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+}
+.card .media .material-symbols-sharp {
+      font-size: 48px;
+      color: var(--md-sys-color-on-primary-container);
+}
+.card.compact .media {
+      width: calc(100% + 28px);
+      margin: -12px -14px 10px;
+      height: 88px;
+      border-radius: 16px 16px 0 0;
+}
+.card .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+}
+.card.horizontal {
+      display: flex;
+      gap: 14px;
+      align-items: stretch;
+      padding: 12px;
+}
+.card.horizontal .media {
+      width: 88px;
+      min-width: 88px;
+      height: 88px;
+      margin: 0;
+      border-radius: 14px;
+}
+.card.horizontal .body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+}
+.card.horizontal .actions {
+      margin-top: 8px;
+}
+.card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+}
+.card-grid .card {
+      margin-bottom: 0;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+}
+.card-grid .card .grow {
+      flex: 1;
+}
+
+.card .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      display: block;
+}
+
+/* fab menu */
+
+.fab-menu {
+      position: fixed;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-end;
+      gap: 8px;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 32px);
+      padding: 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(.94);
+      transform-origin: bottom right;
+      transition:
+            opacity 180ms cubic-bezier(.2, 0, 0, 1),
+            transform 350ms cubic-bezier(.34, 1.56, .64, 1),
+            visibility 180ms;
+}
+
+.fab-menu.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
+}
+
+.fab-menu[data-side="below"] {
+      flex-direction: column;
+      transform-origin: top right;
+}
+
+.fab-menu > button:not(.fab-menu-toggle) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 56px;
+      min-height: 56px;
+      max-width: min(320px, calc(100vw - 32px));
+      padding: 0 24px;
+      overflow: hidden;
+      border: none;
+      border-radius: 999px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      white-space: nowrap;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(.88);
+      transform-origin: bottom right;
+      transition:
+            opacity 150ms cubic-bezier(.2, 0, 0, 1),
+            transform 350ms cubic-bezier(.34, 1.56, .64, 1),
+            background 180ms cubic-bezier(.2, 0, 0, 1);
+}
+
+.fab-menu.open > button:not(.fab-menu-toggle) {
+      opacity: 1;
+      transform: scale(1);
+}
+
+.fab-menu.open > button:not(.fab-menu-toggle):nth-child(1) {
+      transition-delay: 160ms;
+}
+
+.fab-menu.open > button:not(.fab-menu-toggle):nth-child(2) {
+      transition-delay: 120ms;
+}
+
+.fab-menu.open > button:not(.fab-menu-toggle):nth-child(3) {
+      transition-delay: 80ms;
+}
+
+.fab-menu.open > button:not(.fab-menu-toggle):nth-child(4) {
+      transition-delay: 40ms;
+}
+
+.fab-menu.open > button:not(.fab-menu-toggle):nth-child(5) {
+      transition-delay: 0ms;
+}
+
+.fab-menu > button:not(.fab-menu-toggle) .material-symbols-sharp {
+      font-size: 24px;
+}
+
+.fab-menu > button:not(.fab-menu-toggle):hover {
+      filter: brightness(1.06);
+}
+
+.fab-menu-toggle {
+      position: relative;
+      display: inline-grid !important;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      padding: 0 !important;
+      border: 0;
+      border-radius: 16px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .28);
+      cursor: pointer;
+      transition:
+            border-radius 350ms cubic-bezier(.34, 1.56, .64, 1),
+            background 180ms cubic-bezier(.2, 0, 0, 1),
+            color 180ms cubic-bezier(.2, 0, 0, 1);
+}
+
+.fab-menu-toggle .fab-menu-icon {
+      position: relative;
+      display: inline-flex;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+}
+
+.fab-menu-morph {
+      position: relative;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      opacity: 1 !important;
+}
+
+.fab-menu-line {
+      position: absolute;
+      z-index: 1;
+      display: block !important;
+      width: 20px !important;
+      height: 2px !important;
+      border-radius: 999px;
+      background: currentColor !important;
+      opacity: 1 !important;
+      transition:
+            transform 350ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.fab-menu-line-horizontal {
+      transform: rotate(0deg);
+}
+
+.fab-menu-line-vertical {
+      transform: rotate(90deg);
+}
+
+.fab-menu-toggle.is-open {
+      border-radius: 28px;
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+}
+
+.fab-menu-toggle.is-open .fab-menu-line-horizontal {
+      transform: rotate(45deg);
+}
+
+.fab-menu-toggle.is-open .fab-menu-line-vertical {
+      transform: rotate(-45deg);
+}
+
+.fab-menu[data-color="secondary"] > button:not(.fab-menu-toggle) {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+}
+
+.fab-menu-toggle[data-fab-color="secondary"] {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+}
+
+.fab-menu-toggle.is-open[data-fab-color="secondary"] {
+      background: var(--md-sys-color-secondary);
+      color: var(--md-sys-color-on-secondary);
+}
+
+.fab-menu[data-color="tertiary"] > button:not(.fab-menu-toggle) {
+      background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+}
+
+.fab-menu-toggle[data-fab-color="tertiary"] {
+      background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+}
+
+.fab-menu-toggle.is-open[data-fab-color="tertiary"] {
+      background: var(--md-sys-color-tertiary);
+      color: var(--md-sys-color-on-tertiary);
+}
+
+.fab-menu > button:focus-visible {
+      outline: 3px solid var(--md-sys-color-secondary);
+      outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+      .fab-menu,
+      .fab-menu > button,
+      .fab-menu-toggle,
+      .fab-menu-toggle .fab-menu-icon > *,
+      .fab-menu-toggle .fab-menu-line {
+            transition-duration: 1ms;
+            transition-delay: 0ms !important;
+      }
 }
