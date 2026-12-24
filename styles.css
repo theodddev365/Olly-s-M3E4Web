@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,GRAD,ROND@6..144,-10..0,25..151,1..1000,0..100,0..100&display=swap");
+	@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,GRAD,ROND@6..144,-10..0,25..151,1..1000,0..100,0..100&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:FILL,GRAD,opsz,wght@0..1,-50..200,20..48,100..700&display=swap");
 @import url("./fallback.css") layer(fallback);
 
@@ -1486,11 +1486,9 @@ hr {
       background: var(--md-sys-color-surface-variant);
 }
 
-.media.shape {
-      aspect-ratio: 1;
-      object-fit: cover;
-      -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/ollys-m3e4web@latest/assets/shapes/softburst.svg");
-      mask-image: url("https://cdn.jsdelivr.net/npm/ollys-m3e4web@latest/assets/shapes/softburst.svg");
+.masked {
+      -webkit-mask-image: var(--shape-mask);
+      mask-image: var(--shape-mask);
       -webkit-mask-size: contain;
       mask-size: contain;
       -webkit-mask-repeat: no-repeat;
@@ -1498,3 +1496,39 @@ hr {
       -webkit-mask-position: center;
       mask-position: center;
 }
+
+.masked.circle { --shape-mask: url("assets/shapes/circle.svg"); }
+.masked.square { --shape-mask: url("assets/shapes/square.svg"); }
+.masked.slanted { --shape-mask: url("assets/shapes/slanted.svg"); }
+.masked.arch { --shape-mask: url("assets/shapes/arch.svg"); }
+.masked.semicircle { --shape-mask: url("assets/shapes/semicircle.svg"); }
+.masked.oval { --shape-mask: url("assets/shapes/oval.svg"); }
+.masked.pill { --shape-mask: url("assets/shapes/pill.svg"); }
+.masked.triangle { --shape-mask: url("assets/shapes/triangle.svg"); }
+.masked.arrow { --shape-mask: url("assets/shapes/arrow.svg"); }
+.masked.fan { --shape-mask: url("assets/shapes/fan.svg"); }
+.masked.diamond { --shape-mask: url("assets/shapes/diamond.svg"); }
+.masked.clamshell { --shape-mask: url("assets/shapes/clamshell.svg"); }
+.masked.pentagon { --shape-mask: url("assets/shapes/pentagon.svg"); }
+.masked.gem { --shape-mask: url("assets/shapes/gem.svg"); }
+.masked.sunny { --shape-mask: url("assets/shapes/sunny.svg"); }
+.masked.verysunny { --shape-mask: url("assets/shapes/verysunny.svg"); }
+.masked.cookie4 { --shape-mask: url("assets/shapes/cookie4.svg"); }
+.masked.cookie6 { --shape-mask: url("assets/shapes/cookie6.svg"); }
+.masked.cookie7 { --shape-mask: url("assets/shapes/cookie7.svg"); }
+.masked.cookie9 { --shape-mask: url("assets/shapes/cookie9.svg"); }
+.masked.cookie12 { --shape-mask: url("assets/shapes/cookie12.svg"); }
+.masked.clover4 { --shape-mask: url("assets/shapes/clover4.svg"); }
+.masked.clover8 { --shape-mask: url("assets/shapes/clover8.svg"); }
+.masked.burst { --shape-mask: url("assets/shapes/burst.svg"); }
+.masked.softburst { --shape-mask: url("assets/shapes/softburst.svg"); }
+.masked.boom { --shape-mask: url("assets/shapes/boom.svg"); }
+.masked.softboom { --shape-mask: url("assets/shapes/softboom.svg"); }
+.masked.flower { --shape-mask: url("assets/shapes/flower.svg"); }
+.masked.puffy { --shape-mask: url("assets/shapes/puffy.svg"); }
+.masked.puffydiamond { --shape-mask: url("assets/shapes/puffydiamond.svg"); }
+.masked.pixelcircle { --shape-mask: url("assets/shapes/pixelcircle.svg"); }
+.masked.pixeltriangle { --shape-mask: url("assets/shapes/pixeltriangle.svg"); }
+.masked.bun { --shape-mask: url("assets/shapes/bun.svg"); }
+.masked.heart { --shape-mask: url("assets/shapes/heart.svg"); }
+.masked.ghostish { --shape-mask: url("assets/shapes/ghostish.svg"); }
