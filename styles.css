@@ -1478,3 +1478,10 @@ button[aria-expanded="true"] .popdown-chevron {
             transition-delay: 0ms !important;
       }
 }
+
+hr {
+      width: 98%;
+      border: none;
+      height: 1px;
+      background: var(--md-sys-color-surface-variant);
+}
