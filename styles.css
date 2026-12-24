@@ -1485,3 +1485,16 @@ hr {
       height: 1px;
       background: var(--md-sys-color-surface-variant);
 }
+
+.media.shape {
+      aspect-ratio: 1;
+      object-fit: cover;
+      -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/ollys-m3e4web@latest/assets/shapes/softburst.svg");
+      mask-image: url("https://cdn.jsdelivr.net/npm/ollys-m3e4web@latest/assets/shapes/softburst.svg");
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+}
