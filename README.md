@@ -7,7 +7,7 @@
 Olly's M3E4Web is a vanilla HTML, CSS and JavaScript UI framework inspired by Material 3 Expressive. It provides themed buttons, FABs, menus, switches, sliders, shapes, progress indicators and interaction effects without a build step or front-end framework.
 
 ![Version](https://img.shields.io/npm/v/ollys-m3e4web?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-0.1.3-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-0.1.4-blue?style=for-the-badge)
 ![Downloads](https://img.shields.io/npm/dm/ollys-m3e4web?style=for-the-badge&color=CB3837)
 ![Last Commit](https://img.shields.io/github/last-commit/theodddev365/Olly-s-M3E4Web?style=for-the-badge)
 ![GitHub Stars](https://img.shields.io/github/stars/theodddev365/Olly-s-M3E4Web?style=for-the-badge)
